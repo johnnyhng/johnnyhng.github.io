@@ -150,7 +150,16 @@
       <h2 id="workflow-title">From input to<br>a chosen expression.</h2>
       <p>Reply adds a partner-listening step before candidate generation. Across the assisted interaction, the user reviews the wording and decides what to communicate.</p>
       <ol class="turn-steps"><li><span>01</span>Provide speech<br>or keywords</li><li><span>02</span>Review candidate<br>wording</li><li><span>03</span>Select or edit<br>an expression</li><li><span>04</span>Play the chosen<br>message aloud</li></ol>
-      <!-- Media insertion points: authentic TSE noisy-speech demo and Voice AAC/Reply demo. Add only verified URLs and sanitized media. -->
+      <div class="engineering-method" id="demo-videos" aria-labelledby="demo-title">
+        <h3 id="demo-title">See ezTalk in action</h3>
+        <p><a href="https://www.youtube.com/playlist?list=PLH_4yxTX29GA">Watch the demo playlist on YouTube</a>, or choose a workflow:</p>
+        <ul>
+          <li><a href="https://www.youtube.com/watch?v=iCBlhcX3d8s">VAD + TSE: target speaker isolation</a> (4:18)</li>
+          <li><a href="https://www.youtube.com/watch?v=0np-J1oASZU">VAD only: comparison demo</a> (1:17)</li>
+          <li><a href="https://www.youtube.com/watch?v=IolsEsSkJHY">Voice AAC: communication from input cues</a> (9:36)</li>
+          <li><a href="https://www.youtube.com/watch?v=cKSUfjdpoKc">Reply Mode: context-aware conversation</a> (2:09)</li>
+        </ul>
+      </div>
       <aside class="limitations" aria-labelledby="limits-title"><h3 id="limits-title">Current limits &amp; evaluation</h3><ul><li>Target-speaker extraction can still admit loud, continuous background speech.</li><li>Cloud-assisted expression depends on network availability, and generated wording can misinterpret intent.</li><li>The modes run on real Android hardware, as reported during development. Everyday usability, semantic fidelity, communication benefit, and device performance require further evaluation. The security design still needs formal review.</li></ul></aside>
     </div>
   </section>
