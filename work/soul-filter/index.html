@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOUL Filter — Research draft</title>
+  <meta name="description" content="Personalized streaming target speaker extraction on consumer devices. Research draft by Han-Syun Huang and Yue-Shan Chang.">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <style>
+    main.container {max-width: 850px; padding-block: 4rem; color:#183c34}
+    main h1 {font-size:clamp(3rem,9vw,6rem); margin:1rem 0; letter-spacing:-.05em}
+    main h2 {font-size:clamp(1.6rem,4vw,2.5rem); line-height:1.15; margin-bottom:1rem}
+    main p {line-height:1.65; max-width:66ch; margin-block:1rem}
+    section {border-top:1px solid #a7bcb4; margin-top:2.5rem; padding-top:2rem}
+    main a {text-decoration:underline; text-underline-offset:.2em}
+    .download {display:inline-block; background:#155745; color:white; padding:.8rem 1.2rem; text-decoration:none}
+    .bar {display:block; height:.85rem; background:#147259; margin:.4rem 0 1rem}
+    code {overflow-wrap:anywhere; font-size:.875rem}
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a href="../">Selected work</a>
+    <p class="eyebrow">Research manuscript · Draft</p>
+    <h1>SOUL Filter</h1>
+    <p class="lede">Learning whose voice to keep, and when to stay quiet.</p>
+    <p>A Lightweight Transformer for Data-Efficient Personalized Streaming Target Speaker Extraction on Consumer Devices</p>
+    <p>Han-Syun Huang and Yue-Shan Chang</p>
+    <a class="download" href="SOUL_Filter_IEEE_Journal_Draft.pdf" download>Download draft (PDF, 2.7 MB)</a>
+    <section>
+      <h2>Whose voice should come through?</h2>
+      <p>Imagine a phone listening in a crowded room. When its owner speaks, the phone should isolate their voice. When only a neighbor speaks, it should stay quiet. Both situations contain speech, so detecting speech alone cannot tell them apart.</p>
+      <p>The 1.451-million-parameter transformer stores a representation of the enrolled voice and reuses it for each incoming audio block. A learned bias with 97 parameters uses energy information to guide extraction.</p>
+    </section>
+    <section>
+      <h2>How much speech is enough?</h2>
+      <p>Across nine speakers from public datasets, training from scratch with more speech improved average separation quality. SI-SDRi measures the gain over the original mixture in decibels. Higher is better.</p>
+      <figure>
+        <figcaption>Mean SI-SDRi by training duration · Fig. 3</figcaption>
+        <p>1 minute · 1.400 dB<span class="bar" style="width:34.68%"></span></p>
+        <p>60 minutes · 4.037 dB<span class="bar" style="width:100%"></span></p>
+      </figure>
+      <p>In a separate longitudinal study of one user, the gain reached 5.873 dB with 1.02 minutes of training and 7.476 dB with 60 minutes.</p>
+    </section>
+    <section>
+      <h2>When only other people speak</h2>
+      <p>In the nine-speaker study at 60 minutes, SOUL Filter triggered fewer false alarms when the target was absent. The trade-off was a 0.228 dB lower mean SI-SDRi when the target was present.</p>
+      <figure>
+        <figcaption>Target-absent false alarm rate · Lower is better</figcaption>
+        <p>SOUL Filter · 25.45%<span class="bar" style="width:25.45%"></span></p>
+        <p>Conv-UniLSTM · 47.69%<span class="bar" style="width:47.69%;background:#586b73"></span></p>
+      </figure>
+    </section>
+    <section>
+      <h2>Running on a phone</h2>
+      <p>Selective INT8 quantization reduced the model graph from 5.552 to 1.733 MiB. On a Pixel 7, each 320 ms audio block took under 30 ms of inference time. The streaming pipeline has a separate 325 ms alignment delay.</p>
+      <p>Extraction was weak for unfamiliar speakers without adaptation in the 100-speaker bilingual study. The single-user results describe one voice. Performance across new users remains an open question.</p>
+    </section>
+    <section>
+      <h2>Manuscript record</h2>
+      <p>Huang, Han-Syun, and Yue-Shan Chang. “SOUL Filter: A Lightweight Transformer for Data-Efficient Personalized Streaming Target Speaker Extraction on Consumer Devices.” Research draft.</p>
+      <p><a href="SOUL_Filter_IEEE_Journal_Draft.pdf">Read the PDF</a> · <a href="https://github.com/johnnyhng/johnnyhng.github.io/commits/main/work/soul-filter/SOUL_Filter_IEEE_Journal_Draft.pdf">View dated revisions on GitHub</a></p>
+      <p>SHA-256<br><code>3be4e224a44a5aa8104595a10cad056dfd94f60661d5d7b6df41329837636b7b</code></p>
+    </section>
+  </main>
+</body>
+</html>
